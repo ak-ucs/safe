@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cash_buffer_app.LiquidityDashboard" owl="1">
+        <div class="o_action_manager liquidity-dashboard p-5">
+            
+            <!-- Diagonal Ribbons -->
+            <div t-if="state.isSafe" class="dashboard-ribbon ribbon-success">
+                <span>SAFE</span>
+            </div>
+            <div t-if="!state.isSafe" class="dashboard-ribbon ribbon-danger">
+                <span>RISK!</span>
+            </div>
+
+            <!-- Custom History Modal Overlay -->
+            <div t-if="state.showHistoryModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: center; justify-content: center;">
+                <div class="glass-card" style="width: 90%; max-width: 1000px; max-height: 85vh; overflow-y: auto; padding: 0; display: flex; flex-direction: column;">
+                    <!-- Modal Header -->
+                    <div style="padding: 20px 30px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 16px 16px 0 0;">
+                        <h3 style="margin: 0; font-weight: 700; color: #0f172a; font-size: 1.25rem;">Payment History</h3>
+                        <button t-on-click="closeHistory" style="background: transparent; border: none; font-size: 1.25rem; color: #64748b; cursor: pointer; line-height: 1;"><i class="fa fa-times"/></button>
+                    </div>
+                    <!-- Modal Body -->
+                    <div style="padding: 30px;">
+                        <div style="display:flex; gap:12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 20px;">
+                            <button t-on-click="() => state.activeHistoryTab = 'vendors'" 
+                                    style="border-radius: 20px; font-weight: 700; padding: 8px 24px; cursor: pointer; transition: all 0.2s ease;"
+                                    t-attf-style="background:{{ state.activeHistoryTab === 'vendors' ? '#1e40af' : '#f8fafc' }}; color:{{ state.activeHistoryTab === 'vendors' ? '#ffffff' : '#64748b' }}; border: 1px solid {{ state.activeHistoryTab === 'vendors' ? '#1e40af' : '#e2e8f0' }}; box-shadow:{{ state.activeHistoryTab === 'vendors' ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)' : 'none' }};">
+                                <i class="fa fa-arrow-up me-2" t-attf-style="{{ state.activeHistoryTab === 'vendors' ? 'color:white;' : 'color:#ef4444;' }}"/> Vendors Paid
+                                <span t-attf-style="background:{{ state.activeHistoryTab === 'vendors' ? 'rgba(255,255,255,0.2)' : '#fef2f2' }}; color:{{ state.activeHistoryTab === 'vendors' ? 'white' : '#ef4444' }}; border-radius:20px; padding:2px 8px; font-size:0.78rem; margin-left:8px; font-weight: 700;"><t t-esc="state.historyData.vendors_paid.length"/></span>
+                            </button>
+                            <button t-on-click="() => state.activeHistoryTab = 'customers'" 
+                                    style="border-radius: 20px; font-weight: 700; padding: 8px 24px; cursor: pointer; transition: all 0.2s ease;"
+                                    t-attf-style="background:{{ state.activeHistoryTab === 'customers' ? '#1e40af' : '#f8fafc' }}; color:{{ state.activeHistoryTab === 'customers' ? '#ffffff' : '#64748b' }}; border: 1px solid {{ state.activeHistoryTab === 'customers' ? '#1e40af' : '#e2e8f0' }}; box-shadow:{{ state.activeHistoryTab === 'customers' ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)' : 'none' }};">
+                                <i class="fa fa-arrow-down me-2" t-attf-style="{{ state.activeHistoryTab === 'customers' ? 'color:white;' : 'color:#16a34a;' }}"/> Customers Received
+                                <span t-attf-style="background:{{ state.activeHistoryTab === 'customers' ? 'rgba(255,255,255,0.2)' : '#f0fdf4' }}; color:{{ state.activeHistoryTab === 'customers' ? 'white' : '#16a34a' }}; border-radius:20px; padding:2px 8px; font-size:0.78rem; margin-left:8px; font-weight: 700;"><t t-esc="state.historyData.customers_paid.length"/></span>
+                            </button>
+                        </div>
+                        <div t-if="state.activeHistoryTab === 'vendors'">
+                            <table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
+                                <thead><tr style="background:#f8fafc;">
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Vendor</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Reference</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Date</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Journal</th>
+                                    <th style="padding:12px 16px;text-align:right;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Amount</th>
+                                    <th style="padding:12px 16px;text-align:center;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Status</th>
+                                </tr></thead>
+                                <tbody>
+                                    <t t-if="state.historyData.vendors_paid.length === 0"><tr><td colspan="6" style="text-align:center;padding:40px;color:#94a3b8;">No vendor payments found.</td></tr></t>
+                                    <t t-foreach="state.historyData.vendors_paid" t-as="v" t-key="v.id">
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:12px 16px;font-weight:600;color:#0f172a;"><t t-esc="v.name"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="v.ref"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="v.date"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="v.journal || '-'"/></td>
+                                            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#ef4444;"><t t-esc="formatCurrency(v.amount)"/></td>
+                                            <td style="padding:12px 16px;text-align:center;">
+                                                <t t-set="badge" t-value="getStatusBadge(v.payment_state)"/>
+                                                <span t-attf-style="background:{{ badge.bg }};color:{{ badge.color }};border-radius:20px;padding:4px 12px;font-size:0.75rem;font-weight:700;"><t t-esc="badge.label"/></span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div t-if="state.activeHistoryTab === 'customers'">
+                            <table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
+                                <thead><tr style="background:#f8fafc;">
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Customer</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Reference</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Date</th>
+                                    <th style="padding:12px 16px;text-align:left;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Journal</th>
+                                    <th style="padding:12px 16px;text-align:right;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Amount</th>
+                                    <th style="padding:12px 16px;text-align:center;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0;">Status</th>
+                                </tr></thead>
+                                <tbody>
+                                    <t t-if="state.historyData.customers_paid.length === 0"><tr><td colspan="6" style="text-align:center;padding:40px;color:#94a3b8;">No customer payments received yet.</td></tr></t>
+                                    <t t-foreach="state.historyData.customers_paid" t-as="c" t-key="c.id">
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:12px 16px;font-weight:600;color:#0f172a;"><t t-esc="c.name"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="c.ref"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="c.date"/></td>
+                                            <td style="padding:12px 16px;color:#64748b;"><t t-esc="c.journal || '-'"/></td>
+                                            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#16a34a;"><t t-esc="formatCurrency(c.amount)"/></td>
+                                            <td style="padding:12px 16px;text-align:center;">
+                                                <t t-set="badge" t-value="getStatusBadge(c.payment_state)"/>
+                                                <span t-attf-style="background:{{ badge.bg }};color:{{ badge.color }};border-radius:20px;padding:4px 12px;font-size:0.75rem;font-weight:700;"><t t-esc="badge.label"/></span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Modal Footer -->
+                    <div style="padding: 15px 30px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; background: #f8fafc; border-radius: 0 0 16px 16px;">
+                        <button class="btn-elegant" t-on-click="closeHistory">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-container">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h1 class="elegant-title">Liquidity Manager Simulator</h1>
+                </div>
+                <div class="d-flex gap-3 align-items-center">
+                    <!-- Bank Selector - Custom Dropdown -->
+                    <div style="position: relative;">
+                        <!-- Trigger Button -->
+                        <div t-on-click="toggleBankDropdown" style="
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background-color: #ffffff;
+                            border: 2px solid #64748b;
+                            border-radius: 8px;
+                            padding: 0.6rem 1.2rem;
+                            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+                            cursor: pointer;
+                            user-select: none;
+                            width: 220px;
+                            transition: all 0.2s;
+                        ">
+                            <i class="fa fa-university" style="color: #0f172a; font-size: 0.9rem;"/>
+                            <span style="font-size: 0.875rem; font-weight: 700; color: #0f172a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <t t-esc="state.selectedBankName"/>
+                            </span>
+                            <i t-attf-class="fa fa-chevron-{{ state.showBankDropdown ? 'up' : 'down' }}" style="color: #64748b; font-size: 0.75rem;"/>
+                        </div>
+                        <!-- Dropdown Options -->
+                        <div t-if="state.showBankDropdown" style="
+                            position: absolute;
+                            top: calc(100% + 6px);
+                            right: 0;
+                            min-width: 220px;
+                            background: #ffffff;
+                            border: 2px solid #64748b;
+                            border-radius: 8px;
+                            box-shadow: 0 8px 24px rgba(15,23,42,0.15);
+                            z-index: 9999;
+                            overflow: hidden;
+                        ">
+                            <!-- All Banks Option -->
+                            <div t-on-click="() => this.selectBank(0, 'All Banks (Combined)')" style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 0.65rem 1.2rem;
+                                cursor: pointer;
+                                font-size: 0.875rem;
+                                font-weight: 600;
+                                color: #0f172a;
+                                border-bottom: 1px solid #f1f5f9;
+                                transition: background 0.15s;
+                            " t-attf-style="{{ state.selectedBankId === 0 ? 'background:#f0f9ff; color:#1e40af;' : '' }}"
+                            onmouseenter="this.style.background='#f8fafc'"
+                            onmouseleave="this.style.background= this.getAttribute('data-selected') === '1' ? '#f0f9ff' : ''">
+                                <i class="fa fa-globe" style="font-size: 0.85rem; width: 16px; text-align: center;"/>
+                                All Banks (Combined)
+                                <i t-if="state.selectedBankId === 0" class="fa fa-check ms-auto" style="color: #1e40af;"/>
+                            </div>
+                            <!-- Individual Bank Options -->
+                            <t t-foreach="state.bankJournals" t-as="bank" t-key="bank.id">
+                                <div t-on-click="() => this.selectBank(bank.id, bank.name)" style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    padding: 0.65rem 1.2rem;
+                                    cursor: pointer;
+                                    font-size: 0.875rem;
+                                    font-weight: 600;
+                                    color: #0f172a;
+                                    border-bottom: 1px solid #f1f5f9;
+                                    transition: background 0.15s;
+                                " t-attf-style="{{ state.selectedBankId === bank.id ? 'background:#f0f9ff; color:#1e40af;' : '' }}"
+                                onmouseenter="this.style.background='#f8fafc'"
+                                onmouseleave="this.style.background= ''">
+                                    <i class="fa fa-university" style="font-size: 0.85rem; width: 16px; text-align: center;"/>
+                                    <span style="flex:1;"><t t-esc="bank.name"/></span>
+                                    <i t-if="state.selectedBankId === bank.id" class="fa fa-check" style="color: #1e40af;"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <button class="btn-elegant" t-on-click="showHistory">
+                        <i class="fa fa-history me-1"/> History
+                    </button>
+                    <button class="btn-elegant" t-on-click="sendReminders">
+                        Send Reminder to Customers
+                    </button>
+                    <button class="btn-elegant-primary" t-on-click="payVendors">
+                        Pay Selected Vendors
+                    </button>
+                </div>
+            </div>
+
+            <!-- Warning Alert -->
+            <div t-if="!state.isSafe" class="alert alert-danger d-flex align-items-center mb-5 shadow-sm" role="alert" style="border-radius: 8px;">
+                <i class="fa fa-warning fa-2x me-3"></i>
+                <div style="font-weight: 500; font-size: 1.1rem;">
+                    WARNING: Paying these vendors drops you below your Target Buffer!
+                </div>
+            </div>
+
+            <!-- Success Alert -->
+            <div t-if="state.isSafe" class="alert alert-success d-flex align-items-center mb-5 shadow-sm" role="alert" style="border-radius: 8px;">
+                <i class="fa fa-check-circle fa-2x me-3"></i>
+                <div style="font-weight: 500; font-size: 1.1rem;">
+                    All Good: You have enough cash to cover these payments safely.
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-xl-3 col-md-6">
+                    <div class="glass-card">
+                        <div class="metric-label">Min Buffer to be kept</div>
+                        <div class="metric-value"><t t-esc="formatCurrency(state.bufferThreshold)"/></div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="glass-card">
+                        <div class="metric-label">Current Bank</div>
+                        <div class="metric-value"><t t-esc="formatCurrency(state.currentBankBalance)"/></div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="glass-card">
+                        <div class="metric-label">Selected to Pay</div>
+                        <div class="metric-value"><t t-esc="formatCurrency(state.totalSelectedOut)"/></div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="glass-card" t-attf-style="{{ !state.isSafe ? 'border-color: rgba(244, 63, 94, 0.5); background: rgba(255, 255, 255, 0.9);' : '' }}">
+                        <div class="metric-label">
+                            <span>Projected Balance</span>
+                            <span class="elegant-badge" t-attf-class="{{ state.isSafe ? 'bg-mint-soft' : 'bg-coral-soft' }}">
+                                <t t-esc="state.isSafe ? 'SAFE' : 'RISK!'"/>
+                            </span>
+                        </div>
+                        <div class="metric-value" t-attf-class="{{ state.isSafe ? 'text-mint' : 'text-coral' }}"><t t-esc="formatCurrency(state.projectedBalance)"/></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split View -->
+            <div class="row g-4">
+                <!-- Customers Table -->
+                <div class="col-lg-6">
+                    <div class="glass-table-wrapper">
+                        <div class="table-title">MONEY IN (CUSTOMERS)</div>
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;"><input class="elegant-checkbox" type="checkbox" t-on-change="toggleAllCustomers" t-att-checked="allCustomersSelected()"/></th>
+                                    <th>Client</th>
+                                    <th>Due Date</th>
+                                    <th class="text-end">Amount</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.customers" t-as="customer" t-key="customer.id" t-attf-class="{{ customer.selected ? 'elegant-row-selected' : '' }}">
+                                    <td style="text-align: center;">
+                                        <input class="elegant-checkbox" type="checkbox" t-model="customer.selected"/>
+                                    </td>
+                                    <td style="font-weight: 500;"><t t-esc="customer.name"/></td>
+                                    <td><span class="elegant-badge bg-sky-soft"><t t-esc="customer.date_due"/></span></td>
+                                    <td class="text-end text-mint" style="font-weight: 500;"><t t-esc="formatCurrency(customer.amount)"/></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-outline-primary" style="font-size: 0.75rem;" t-on-click="() => this.sendSingleReminder(customer.id)" title="Send Direct Reminder">
+                                            <i class="fa fa-envelope"></i> Remind
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-light">
+                            <span style="color: #64748b; font-weight: 500;">Total Amount</span>
+                            <h4 class="text-mint mb-0" style="font-weight: 600;"><t t-esc="formatCurrency(totalCustomersAmount())"/></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vendors Table -->
+                <div class="col-lg-6">
+                    <div class="glass-table-wrapper">
+                        <div class="table-title">MONEY OUT (VENDORS)</div>
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;"><input class="elegant-checkbox" type="checkbox" t-on-change="toggleAllVendors" t-att-checked="allVendorsSelected()"/></th>
+                                    <th>Vendor</th>
+                                    <th>Due Date</th>
+                                    <th class="text-end">Amount</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.vendors" t-as="vendor" t-key="vendor.id" t-attf-class="{{ vendor.selected ? 'elegant-row-selected' : '' }}">
+                                    <td style="text-align: center;">
+                                        <input class="elegant-checkbox" type="checkbox" t-model="vendor.selected" t-on-change="computeBalances"/>
+                                    </td>
+                                    <td style="font-weight: 500;"><t t-esc="vendor.name"/></td>
+                                    <td><span class="elegant-badge bg-sky-soft"><t t-esc="vendor.date_due"/></span></td>
+                                    <td class="text-end" style="font-weight: 500; color: #0f172a;"><t t-esc="formatCurrency(vendor.amount)"/></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-outline-warning" style="font-size: 0.75rem;" t-on-click="() => this.sendVendorEmail(vendor.id, 'delay')" title="Send Delay Notice">
+                                            <i class="fa fa-clock-o"></i> Delay
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-light">
+                            <span style="color: #64748b; font-weight: 500;">Total Amount</span>
+                            <h4 class="mb-0 text-coral" style="font-weight: 600;"><t t-esc="formatCurrency(totalVendorsAmount())"/></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </t>
+</templates>

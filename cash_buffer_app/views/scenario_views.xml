@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action to Open Dashboard (Client Action for OWL) -->
+    <record id="action_client_cash_buffer_dashboard" model="ir.actions.client">
+        <field name="name">Liquidity Manager</field>
+        <field name="tag">cash_buffer_app.dashboard</field>
+    </record>
+
+    <!-- Top Menu Item (Root) -->
+    <menuitem id="menu_cash_buffer_root"
+              name="Liquidity Manager"
+              sequence="10"
+              web_icon="base,static/description/settings.png"
+              action="action_client_cash_buffer_dashboard"/>
+              
+</odoo>

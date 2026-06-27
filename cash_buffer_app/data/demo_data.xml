@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Partners -->
+        <record id="demo_vendor_new_1" model="res.partner">
+            <field name="name">TechCorp Solutions</field>
+            <field name="supplier_rank">1</field>
+            <field name="email">vendor1@example.com</field>
+        </record>
+        <record id="demo_vendor_new_2" model="res.partner">
+            <field name="name">Global Hosting Inc.</field>
+            <field name="supplier_rank">1</field>
+            <field name="email">vendor2@example.com</field>
+        </record>
+        <record id="demo_vendor_new_3" model="res.partner">
+            <field name="name">Office Supplies Co.</field>
+            <field name="supplier_rank">1</field>
+            <field name="email">vendor3@example.com</field>
+        </record>
+        <record id="demo_vendor_new_4" model="res.partner">
+            <field name="name">Marketing Agency Group</field>
+            <field name="supplier_rank">1</field>
+            <field name="email">vendor4@example.com</field>
+        </record>
+        
+        <record id="demo_customer_new_1" model="res.partner">
+            <field name="name">Acme Corporation</field>
+            <field name="customer_rank">1</field>
+            <field name="email">customer1@example.com</field>
+        </record>
+        <record id="demo_customer_new_2" model="res.partner">   
+            <field name="name">Stark Industries</field>
+            <field name="customer_rank">1</field>
+            <field name="email">customer2@example.com</field>
+        </record>
+        <record id="demo_customer_new_3" model="res.partner">
+            <field name="name">Wayne Enterprises</field>
+            <field name="customer_rank">1</field>
+            <field name="email">customer3@example.com</field>
+        </record>
+        <record id="demo_customer_new_4" model="res.partner">
+            <field name="name">Globex Corporation</field>
+            <field name="customer_rank">1</field>
+            <field name="email">customer4@example.com</field>
+        </record>
+
+        <!-- ======================= -->
+        <!-- 10 VENDOR BILLS -->
+        <!-- ======================= -->
+        
+        <record id="demo_bill_v3_1" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Software Licensing', 'price_unit': 20000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_2" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Cloud Servers', 'price_unit': 45000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_3" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_3"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Office Chairs', 'price_unit': 3500.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_4" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_4"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Ad Campaign', 'price_unit': 12000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_5" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'IT Support', 'price_unit': 15000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_6" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=12)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Database Backup', 'price_unit': 8000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_7" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_3"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Stationery', 'price_unit': 1200.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_8" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_4"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'SEO Services', 'price_unit': 6000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_9" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Hardware Upgrade', 'price_unit': 22000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_bill_v3_10" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="demo_vendor_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=22)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'SSL Certificates', 'price_unit': 3000.0, 'quantity': 1})]"/>
+        </record>
+
+        <!-- ======================= -->
+        <!-- 10 CUSTOMER INVOICES -->
+        <!-- ======================= -->
+        
+        <record id="demo_invoice_v3_1" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Consulting Retainer', 'price_unit': 35000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_2" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=45)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Project Setup', 'price_unit': 85000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_3" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_3"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Development Phase 1', 'price_unit': 120000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_4" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_4"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'UI/UX Design', 'price_unit': 40000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_5" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=60)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Support Package', 'price_unit': 15000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_6" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Server Migration', 'price_unit': 25000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_7" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_3"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=25)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Security Audit', 'price_unit': 18000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_8" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_4"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=35)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'API Integration', 'price_unit': 22000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_9" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_1"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=28)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Training Session', 'price_unit': 5000.0, 'quantity': 1})]"/>
+        </record>
+        <record id="demo_invoice_v3_10" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="demo_customer_new_2"/>
+            <field name="invoice_date" eval="(datetime.now() - timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_date_due" eval="(datetime.now() + timedelta(days=22)).strftime('%Y-%m-%d')"/>
+            <field name="invoice_line_ids" eval="[(0, 0, {'name': 'Performance Tuning', 'price_unit': 10000.0, 'quantity': 1})]"/>
+        </record>
+
+        <!-- POST ALL OF THEM AUTOMATICALLY SO THEY SHOW UP -->
+        <function model="account.move" name="action_post">
+            <value eval="[
+                ref('demo_bill_v3_1'), ref('demo_bill_v3_2'), ref('demo_bill_v3_3'), ref('demo_bill_v3_4'), ref('demo_bill_v3_5'),
+                ref('demo_bill_v3_6'), ref('demo_bill_v3_7'), ref('demo_bill_v3_8'), ref('demo_bill_v3_9'), ref('demo_bill_v3_10'),
+                ref('demo_invoice_v3_1'), ref('demo_invoice_v3_2'), ref('demo_invoice_v3_3'), ref('demo_invoice_v3_4'), ref('demo_invoice_v3_5'),
+                ref('demo_invoice_v3_6'), ref('demo_invoice_v3_7'), ref('demo_invoice_v3_8'), ref('demo_invoice_v3_9'), ref('demo_invoice_v3_10')
+            ]"/>
+        </function>
+    </data>
+</odoo>

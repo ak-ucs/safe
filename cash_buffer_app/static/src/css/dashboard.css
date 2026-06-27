@@ -1,0 +1,247 @@
+.liquidity-dashboard {
+    background-color: #f0f7ff; /* Extremely soft, premium sky blue */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    height: 100%; /* Fit exactly into Odoo's action manager area */
+    color: #0f172a;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto !important; /* Force scrolling */
+}
+
+/* Diagonal Ribbon */
+.dashboard-ribbon {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    z-index: 10;
+    overflow: hidden;
+    width: 200px; /* Increased from 150px */
+    height: 200px; /* Increased from 150px */
+    text-align: right;
+}
+.dashboard-ribbon span {
+    font-size: 20px; /* Increased from 15px */
+    font-weight: bold;
+    color: #FFF;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 26px; /* Increased from 20px */
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    width: 280px; /* Increased from 150px */
+    display: block;
+    background: #79A70A;
+    box-shadow: 0 3px 10px -5px rgba(0, 0, 0, 1);
+    position: absolute;
+    top: 40px; /* Adjusted down */
+    right: -70px; /* Adjusted right */
+    padding: 10px 0; /* Increased padding */
+    letter-spacing: 2px;
+}
+.dashboard-ribbon.ribbon-success span {
+    background-color: #198754;
+}
+.dashboard-ribbon.ribbon-danger span {
+    background-color: #dc3545;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.elegant-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.elegant-subtitle {
+    color: #475569;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Clean White Cards (Removed messy glassmorphism) */
+.glass-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.text-mint { color: #059669 !important; }
+.text-coral { color: #e11d48 !important; }
+
+/* Buttons */
+.btn-elegant {
+    background-color: #ffffff;
+    border: 2px solid #64748b; /* Much darker border (Slate 500) */
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.btn-elegant:hover {
+    background-color: #f1f5f9;
+    border-color: #475569;
+}
+
+.btn-elegant-primary {
+    background-color: #1e40af; /* Very deep, strong blue (Blue 800) */
+    border: 2px solid #1e3a8a; /* Blue 900 border */
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(30, 64, 175, 0.25);
+    transition: all 0.2s;
+}
+
+.btn-elegant-primary:hover {
+    background-color: #1e3a8a;
+    border-color: #172554;
+    color: #ffffff;
+}
+
+/* Badges */
+.elegant-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.bg-mint-soft { background-color: #d1fae5; color: #065f46; }
+.bg-coral-soft { background-color: #ffe4e6; color: #9f1239; }
+.bg-sky-soft { background-color: #e0f2fe; color: #075985; }
+
+/* Table Wrapper */
+.glass-table-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.table-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Elegant Table */
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.glass-table th {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 1rem 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.glass-table td {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-weight: 500;
+}
+
+.glass-table tr:hover td {
+    background-color: #f8fafc;
+}
+
+.glass-table tr:last-child td {
+    border-bottom: none;
+}
+
+.elegant-row-selected td {
+    background-color: #f0f9ff !important;
+}
+
+/* Custom Checkboxes */
+.elegant-checkbox {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #475569; /* Much darker border (Slate 600) */
+    border-radius: 4px;
+    background-color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    margin: 0;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.elegant-checkbox:checked {
+    background-color: #1e40af; /* Deep blue when checked */
+    border-color: #1e40af;
+}
+
+.elegant-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.elegant-alert {
+    background-color: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    color: #e11d48;
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+}
